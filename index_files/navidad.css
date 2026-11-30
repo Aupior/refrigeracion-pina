@@ -1,0 +1,131 @@
+/* ===== TEMA TEMPORAL NAVIDAD 2026 =====
+   Banner y acentos festivos. No cambia los datos del negocio
+   ni el aviso de la revisión de $300.
+   Para quitarlo:
+   1) borra este archivo (index_files/navidad.css);
+   2) en index.html, borra todos los bloques entre
+      NAVIDAD (inicio) y NAVIDAD (fin)
+      (link al CSS y el banner);
+   3) en el logo del encabezado, quita la clase nv-logo
+      y el span.nv-logo-gorro.
+   El resto de la página (colores de marca, servicios y contacto)
+   se deja igual para que siga siendo fácil de leer. */
+
+.nv-wrap{
+  background:
+    linear-gradient(180deg, rgba(12,28,22,.12), transparent 10px),
+    linear-gradient(90deg, #145236 0%, #1a5c3d 38%, #7a1528 100%);
+  color:#fff8e8;
+  border-bottom:3px solid #d4b056;
+  position:relative;
+}
+
+.nv-luces{
+  height:16px;
+  position:relative;
+  overflow:hidden;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'><path d='M0 3 Q20 9 40 3 T80 3 T120 3 T160 3' fill='none' stroke='%23e8d48a' stroke-width='1.2'/><g><circle cx='20' cy='10' r='3.2' fill='%23e23d3d'/><circle cx='20' cy='10' r='1.2' fill='%23ffd6d6' opacity='.85'/></g><g><circle cx='60' cy='10' r='3.2' fill='%23f0d36a'/><circle cx='60' cy='10' r='1.2' fill='%23fff6c8' opacity='.9'/></g><g><circle cx='100' cy='10' r='3.2' fill='%236ecf7a'/><circle cx='100' cy='10' r='1.2' fill='%23e8ffe8' opacity='.85'/></g><g><circle cx='140' cy='10' r='3.2' fill='%23f4f1ea'/><circle cx='140' cy='10' r='1.2' fill='%23ffffff' opacity='.9'/></g></svg>");
+  background-repeat:repeat-x;
+  background-position:center top;
+  background-size:160px 16px;
+}
+
+.nv-luces::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='16' viewBox='0 0 160 16'><circle cx='20' cy='10' r='3.2' fill='white' opacity='.35'/><circle cx='60' cy='10' r='3.2' fill='white' opacity='.35'/><circle cx='100' cy='10' r='3.2' fill='white' opacity='.35'/><circle cx='140' cy='10' r='3.2' fill='white' opacity='.35'/></svg>");
+  background-repeat:repeat-x;
+  background-position:center top;
+  background-size:160px 16px;
+  animation:nv-blink 1.8s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes nv-blink{
+  0%,100%{opacity:.15}
+  50%{opacity:.7}
+}
+
+.nv-saludo{
+  margin:0;
+  padding:8px 16px 10px;
+  text-align:center;
+  font-weight:600;
+  font-size:15px;
+  line-height:1.45;
+  letter-spacing:.01em;
+  text-wrap:balance;
+}
+
+.nv-saludo strong{
+  font-weight:800;
+  color:#ffe7a0;
+}
+
+/* Gorro de Santa pequeño junto al saludo */
+.nv-gorro{
+  display:inline-block;
+  width:18px;
+  height:16px;
+  margin-right:6px;
+  vertical-align:-2px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'><path d='M10 40 Q30 2 56 32' fill='%23c41e3a'/><path d='M10 40 Q30 2 56 32' fill='none' stroke='%2396162c' stroke-width='1' opacity='.25'/><ellipse cx='26' cy='42' rx='20' ry='7.5' fill='%23f7f4ef'/><circle cx='56' cy='30' r='7' fill='%23fff'/><circle cx='53.5' cy='27.5' r='2.2' fill='%23ffffff' opacity='.8'/></svg>") no-repeat center / contain;
+}
+
+/* Gorro sobre el ícono del logo en el encabezado.
+   Se desactiva el backdrop-blur del header para que no recorte el gorro. */
+header.sticky{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  background:#fff !important;
+  overflow:visible !important;
+}
+header.sticky > div{overflow:visible !important}
+.nv-logo{
+  position:relative;
+  overflow:visible;
+  isolation:isolate;
+  z-index:5;
+}
+.nv-logo img{
+  position:relative;
+  z-index:1;
+}
+.nv-logo-gorro{
+  position:absolute;
+  left:8px;
+  top:0;
+  width:28px;
+  height:26px;
+  display:block;
+  transform:rotate(-22deg);
+  pointer-events:none;
+  z-index:6;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));
+  line-height:0;
+}
+.nv-logo-gorro svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+header.sticky{
+  border-bottom:3px solid #d4b056 !important;
+}
+
+footer{
+  border-top:3px solid #d4b056 !important;
+}
+
+@media (max-width:719px){
+  .nv-saludo{font-size:13.5px;padding:8px 12px 10px}
+  .nv-logo-gorro{width:22px;height:20px;left:8px;top:-4px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .nv-luces::after{animation:none;opacity:.25}
+}
